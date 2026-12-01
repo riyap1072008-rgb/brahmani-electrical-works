@@ -1,461 +1,513 @@
 
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Customer reviews and feedback for Brahmani Electrical Works, Ankleshwar.">
-  <title>Customer Reviews | Brahmani Electrical Works</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    .reviews-section {
-      max-width: 1050px;
-      margin: 40px auto;
+<title>Customer Reviews | Brahmani Electrical Works</title>
+
+<meta name="description" content="Read customer reviews and share your experience with Brahmani Electrical Works, Ankleshwar, Gujarat.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #172033;
+}
+
+header {
+    background: #071426;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e5bd62;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5bd62;
+}
+
+.hero {
+    background: linear-gradient(135deg, #071426, #17385c);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.hero h1 {
+    color: #e5bd62;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 16px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #071426;
+}
+
+.review-form {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    margin-bottom: 40px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd3df;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #c99c3c;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.stars {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.stars button {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #c9c9c9;
+    cursor: pointer;
+}
+
+.stars button.active {
+    color: #e5ad24;
+}
+
+.submit-btn {
+    background: #c99c3c;
+    color: #071426;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: #e5bd62;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.5;
+}
+
+.success {
+    display: block;
+    background: #e4f7e9;
+    color: #176b32;
+}
+
+.error {
+    display: block;
+    background: #ffe8e8;
+    color: #a32222;
+}
+
+.review-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.review-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+}
+
+.review-card h3 {
+    color: #071426;
+    margin-bottom: 8px;
+}
+
+.review-stars {
+    color: #e5ad24;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.review-service {
+    color: #a47720;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.review-text {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.review-date {
+    color: #777;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+    grid-column: 1 / -1;
+}
+
+footer {
+    background: #071426;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+    line-height: 1.8;
+}
+
+footer span {
+    color: #e5bd62;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
     }
 
-    .review-summary {
-      margin: 22px 0;
-      padding: 20px;
-      border: 1px solid rgba(244,189,80,.45);
-      border-radius: 14px;
-      background: var(--card-bg, #fff);
-      text-align: center;
+    nav {
+        justify-content: center;
     }
 
-    .average-stars, .review-stars {
-      color: #d99b17;
-      font-size: 23px;
-      letter-spacing: 3px;
-    }
-
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-      margin: 25px 0;
-    }
-
-    .review-card {
-      padding: 24px;
-      border: 1px solid rgba(244,189,80,.45);
-      border-radius: 16px;
-      background: var(--card-bg, #fff);
-      box-shadow: 0 8px 24px rgba(0,0,0,.06);
-      overflow-wrap: anywhere;
-    }
-
-    .review-card h3 {
-      margin: 10px 0;
-    }
-
-    .review-service, .review-date {
-      font-size: 13px;
-      opacity: .75;
+    .hero h1 {
+        font-size: 26px;
     }
 
     .review-form {
-      max-width: 700px;
-      margin: 35px auto;
-      padding: 26px;
-      border: 1px solid rgba(244,189,80,.5);
-      border-radius: 16px;
-      background: var(--card-bg, #fff);
+        padding: 18px;
     }
-
-    .review-form label {
-      display: block;
-      margin: 15px 0 7px;
-      font-weight: 600;
-    }
-
-    .review-form input,
-    .review-form select,
-    .review-form textarea {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-      background: var(--card-bg, #fff);
-      color: inherit;
-    }
-
-    .review-btn {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 12px 20px;
-      border: 0;
-      border-radius: 9px;
-      background: #dba83e;
-      color: #101b35;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .review-note {
-      padding: 15px;
-      border-left: 4px solid #dba83e;
-      border-radius: 7px;
-      background: rgba(244,189,80,.12);
-      line-height: 1.7;
-    }
-
-    .review-status {
-      margin-top: 15px;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .loading-text {
-      text-align: center;
-      padding: 20px;
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="container nav-container">
+<header>
+    <div class="logo">⚡ BRAHMANI ELECTRICAL WORKS</div>
 
-    <a class="brand" href="index.html">
-      <span class="brand-mark">BEW</span>
-      <span>Brahmani Electrical Works</span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Open navigation">☰</button>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html" data-gu="હોમ" data-en="Home" data-hi="होम">હોમ</a>
-      <a href="services.html" data-gu="સેવાઓ" data-en="Services" data-hi="सेवाएँ">સેવાઓ</a>
-      <a href="order.html" data-gu="બુકિંગ" data-en="Book Service" data-hi="बुकिंग">બુકિંગ</a>
-      <a href="track.html" data-gu="ઓર્ડર તપાસો" data-en="Track Order" data-hi="ऑर्डर ट्रैक करें">ઓર્ડર તપાસો</a>
-      <a href="reviews.html" data-gu="રીવ્યૂ" data-en="Reviews" data-hi="रिव्यू">રીવ્યૂ</a>
-      <a href="contact.html" data-gu="સંપર્ક" data-en="Contact" data-hi="संपर्क">સંપર્ક</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="book-service.html">Book Service</a>
+        <a href="track-order.html">Track Order</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
     </nav>
-
-    <div class="nav-tools">
-      <select id="languageSelect" aria-label="Choose language">
-        <option value="gu">ગુજરાતી</option>
-        <option value="en">English</option>
-        <option value="hi">हिन्दी</option>
-      </select>
-
-      <button id="themeToggle" class="theme-toggle" type="button"
-        aria-label="Toggle dark mode">🌙</button>
-    </div>
-
-  </div>
 </header>
 
-<main>
+<section class="hero">
+    <h1>Customer Reviews</h1>
+    <p>Your Trust, Our Responsibility.</p>
+    <p>Share Your Experience With Us!</p>
+</section>
 
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">BRAHMANI ELECTRICAL WORKS</p>
+<main class="container">
 
-      <h1 data-gu="ગ્રાહકોના અભિપ્રાય"
-          data-en="Customer Reviews"
-          data-hi="ग्राहकों की समीक्षाएँ">
-        ગ્રાહકોના અભિપ્રાય
-      </h1>
+    <h2 class="section-title">⭐ Share Your Review</h2>
 
-      <p data-gu="તમારો અભિપ્રાય અમારી સર્વિસ સુધારવામાં મદદ કરે છે."
-         data-en="Your feedback helps us improve our service."
-         data-hi="आपकी प्रतिक्रिया हमारी सेवा बेहतर बनाने में मदद करती है।">
-        તમારો અભિપ્રાય અમારી સર્વિસ સુધારવામાં મદદ કરે છે.
-      </p>
-    </div>
-  </section>
+    <form class="review-form" id="reviewForm">
 
-  <section class="container reviews-section">
-
-    <h2 data-gu="અમારા ગ્રાહકોના અનુભવ"
-        data-en="Customer Feedback"
-        data-hi="ग्राहकों की प्रतिक्रिया">
-      અમારા ગ્રાહકોના અનુભવ
-    </h2>
-
-    <div class="review-summary">
-      <div class="average-stars" id="averageStars">★★★★★</div>
-      <h2 id="averageRating">0.0 / 5</h2>
-      <p id="totalReviews">0 Reviews</p>
-    </div>
-
-    <div id="reviewList" class="review-grid">
-      <p class="loading-text">Reviews લોડ થઈ રહ્યા છે...</p>
-    </div>
-
-    <div class="review-form">
-
-      <h2 data-gu="તમારો રિવ્યૂ મોકલો"
-          data-en="Submit Your Review"
-          data-hi="अपनी समीक्षा भेजें">
-        તમારો રિવ્યૂ મોકલો
-      </h2>
-
-      <form id="reviewForm">
-
-        <label for="reviewName"
-          data-gu="તમારું નામ"
-          data-en="Your Name"
-          data-hi="आपका नाम">
-          તમારું નામ
-        </label>
-
+        <label for="customerName">Your Name</label>
         <input
-          id="reviewName"
-          type="text"
-          maxlength="80"
-          placeholder="Enter your name"
-          required
+            type="text"
+            id="customerName"
+            maxlength="80"
+            placeholder="Enter your name"
+            required
         >
 
-        <label for="reviewRating"
-          data-gu="તમારું રેટિંગ"
-          data-en="Your Rating"
-          data-hi="आपकी रेटिंग">
-          તમારું રેટિંગ
-        </label>
+        <label>Your Rating</label>
 
-        <select id="reviewRating" required>
-          <option value="">રેટિંગ પસંદ કરો</option>
-          <option value="5">★★★★★ - 5/5</option>
-          <option value="4">★★★★☆ - 4/5</option>
-          <option value="3">★★★☆☆ - 3/5</option>
-          <option value="2">★★☆☆☆ - 2/5</option>
-          <option value="1">★☆☆☆☆ - 1/5</option>
+        <div class="stars" id="starBox">
+            <button type="button" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <label for="serviceType">Service Type</label>
+        <select id="serviceType" required>
+            <option value="">Select Service</option>
+            <option>Electrical Wiring</option>
+            <option>Light & Fan Fitting</option>
+            <option>Inverter Work</option>
+            <option>Electrical Repairing</option>
+            <option>Home Electrical Work</option>
+            <option>Shop & Office Work</option>
+            <option>Other Electrical Work</option>
         </select>
 
-        <label for="reviewService"
-          data-gu="કઈ સર્વિસ લીધી હતી?"
-          data-en="Which service did you use?"
-          data-hi="आपने कौन-सी सेवा ली?">
-          કઈ સર્વિસ લીધી હતી?
-        </label>
-
-        <select id="reviewService" required>
-          <option value="">સર્વિસ પસંદ કરો</option>
-          <option value="Electrical Wiring">Electrical Wiring</option>
-          <option value="Light Fitting">Light Fitting</option>
-          <option value="Fan Fitting">Fan Fitting</option>
-          <option value="Inverter Work">Inverter Work</option>
-          <option value="Electrical Repairing">Electrical Repairing</option>
-          <option value="Other Electrical Work">Other Electrical Work</option>
-        </select>
-
-        <label for="reviewText"
-          data-gu="તમારો અભિપ્રાય"
-          data-en="Your Feedback"
-          data-hi="आपकी प्रतिक्रिया">
-          તમારો અભિપ્રાય
-        </label>
-
+        <label for="reviewText">Your Feedback</label>
         <textarea
-          id="reviewText"
-          rows="5"
-          maxlength="1000"
-          placeholder="Write your honest feedback..."
-          required
+            id="reviewText"
+            maxlength="1000"
+            placeholder="Write your experience..."
+            required
         ></textarea>
 
-        <button class="review-btn" id="submitReview" type="submit"
-          data-gu="રિવ્યૂ સબમિટ કરો"
-          data-en="Submit Review"
-          data-hi="समीक्षा भेजें">
-          રિવ્યૂ સબમિટ કરો
+        <button class="submit-btn" id="submitBtn" type="submit">
+            Submit Review
         </button>
 
-      </form>
+        <div class="message" id="formMessage" role="status"></div>
 
-      <div id="reviewStatus" class="review-status" aria-live="polite"></div>
+    </form>
 
-      <p class="review-note">
-        <strong>નોંધ:</strong>
-        કૃપા કરીને સાચો અનુભવ જ લખો. સબમિટ કરેલો રિવ્યૂ વેબસાઇટ પર જાહેર દેખાશે.
-      </p>
+    <h2 class="section-title">🌟 What Our Customers Say</h2>
 
+    <div class="review-list" id="reviewList">
+        <div class="empty">Loading customer reviews...</div>
     </div>
-  </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>© <span id="year"></span> Brahmani Electrical Works</p>
-    <p>Owner: Mr. Kiran Prajapati</p>
-    <p>
-      Call:
-      <a href="tel:9426521721">9426521721</a> |
-      <a href="tel:7043731721">7043731721</a>
-    </p>
-    <p>Ankleshwar, Gujarat</p>
-  </div>
+<footer>
+    <p><span>⚡ BRAHMANI ELECTRICAL WORKS</span></p>
+    <p>Professional Electrical Services • Ankleshwar, Gujarat</p>
+    <p>Contact: 9426521721 | 7043731721</p>
+    <p>© 2026 Brahmani Electrical Works. All Rights Reserved.</p>
 </footer>
 
-<script src="app.js"></script>
-
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+const SUPABASE_URL = "https://outhflsomysxwgsswyyg.supabase.co";
 
-  // Brahmani Electrical Works Supabase project
-  const SUPABASE_URL = "https://outhflsomysxwgsswyyg.supabase.co";
+/* Public Publishable Key */
+const SUPABASE_KEY = "sb_publishable_2pUerfqAnvvljya5NYDdLg_ll9odWg-";
 
-  // Public publishable key
-  const SUPABASE_KEY = "sb_publishable_2pUerfqAnvvljya5NYDdLg_ll9odWg-";
-
-  const db = window.supabase.createClient(
+const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
-  );
+);
 
-  const reviewForm = document.getElementById("reviewForm");
-  const reviewList = document.getElementById("reviewList");
-  const reviewStatus = document.getElementById("reviewStatus");
-  const submitButton = document.getElementById("submitReview");
+let selectedRating = 0;
 
-  // Display all reviews
-  async function loadReviews() {
-    reviewList.textContent = "Reviews લોડ થઈ રહ્યા છે...";
+const starButtons = document.querySelectorAll("#starBox button");
+const form = document.getElementById("reviewForm");
+const message = document.getElementById("formMessage");
+const submitBtn = document.getElementById("submitBtn");
+const reviewList = document.getElementById("reviewList");
+
+/* Star Rating */
+
+starButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectedRating = Number(button.dataset.rating);
+
+        starButtons.forEach(star => {
+            const rating = Number(star.dataset.rating);
+            star.classList.toggle("active", rating <= selectedRating);
+        });
+    });
+});
+
+/* Message */
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+/* Load Reviews */
+
+async function loadReviews() {
+    reviewList.innerHTML =
+        '<div class="empty">Loading customer reviews...</div>';
 
     const { data, error } = await db
-      .from("reviews")
-      .select("id, name, rating, review, service_type, created_at")
-      .order("created_at", { ascending: false });
+        .from("reviews")
+        .select("id, name, rating, review, service_type, created_at")
+        .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Review loading error:", error);
-      reviewList.textContent =
-        "Reviews લોડ થઈ શક્યા નથી. કૃપા કરીને થોડા સમય પછી ફરી પ્રયાસ કરો.";
-      return;
-    }
+        console.error("Review loading error:", error);
 
-    reviewList.replaceChildren();
+        reviewList.innerHTML =
+            '<div class="empty">Reviews લોડ થઈ શક્યા નથી. કૃપા કરીને થોડા સમય પછી ફરી પ્રયાસ કરો.</div>';
+
+        return;
+    }
 
     if (!data || data.length === 0) {
-      reviewList.textContent =
-        "હજુ સુધી કોઈ રિવ્યૂ સબમિટ થયો નથી. પ્રથમ રિવ્યૂ આપો!";
-      document.getElementById("averageRating").textContent = "0.0 / 5";
-      document.getElementById("totalReviews").textContent = "0 Reviews";
-      document.getElementById("averageStars").textContent = "☆☆☆☆☆";
-      return;
+        reviewList.innerHTML =
+            '<div class="empty">હજુ સુધી કોઈ Review નથી. પ્રથમ Review આપો!</div>';
+
+        return;
     }
 
-    const average =
-      data.reduce((sum, item) => sum + Number(item.rating), 0) / data.length;
+    reviewList.innerHTML = "";
 
-    document.getElementById("averageRating").textContent =
-      average.toFixed(1) + " / 5";
+    data.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "review-card";
 
-    document.getElementById("totalReviews").textContent =
-      data.length + (data.length === 1 ? " Review" : " Reviews");
+        const name = document.createElement("h3");
+        name.textContent = item.name;
 
-    document.getElementById("averageStars").textContent =
-      "★".repeat(Math.round(average)) +
-      "☆".repeat(5 - Math.round(average));
+        const stars = document.createElement("div");
+        stars.className = "review-stars";
+        stars.textContent =
+            "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
 
-    data.forEach(function(item) {
-      const card = document.createElement("article");
-      card.className = "review-card";
+        const service = document.createElement("div");
+        service.className = "review-service";
+        service.textContent = item.service_type || "Electrical Service";
 
-      const stars = document.createElement("div");
-      stars.className = "review-stars";
-      stars.textContent =
-        "★".repeat(Number(item.rating)) +
-        "☆".repeat(5 - Number(item.rating));
+        const review = document.createElement("p");
+        review.className = "review-text";
+        review.textContent = item.review;
 
-      const heading = document.createElement("h3");
-      heading.textContent = item.name;
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = item.created_at
+            ? new Date(item.created_at).toLocaleDateString("en-IN")
+            : "";
 
-      const service = document.createElement("p");
-      service.className = "review-service";
-      service.textContent =
-        "Service: " + (item.service_type || "Electrical Work");
-
-      const feedback = document.createElement("p");
-      feedback.textContent = item.review;
-
-      const date = document.createElement("p");
-      date.className = "review-date";
-
-      date.textContent = new Date(item.created_at).toLocaleDateString(
-        "en-IN",
-        {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }
-      );
-
-      card.append(stars, heading, service, feedback, date);
-      reviewList.appendChild(card);
+        card.append(name, stars, service, review, date);
+        reviewList.appendChild(card);
     });
-  }
+}
 
-  // Submit a new review
-  reviewForm.addEventListener("submit", async function(event) {
+/* Submit Review */
+
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("reviewName").value.trim();
-    const rating = Number(document.getElementById("reviewRating").value);
-    const service = document.getElementById("reviewService").value;
+    const name = document.getElementById("customerName").value.trim();
+    const service = document.getElementById("serviceType").value;
     const feedback = document.getElementById("reviewText").value.trim();
 
-    if (!name || !rating || !service || !feedback) {
-      reviewStatus.textContent = "કૃપા કરીને બધી વિગતો ભરો.";
-      return;
+    if (!name || !service || !feedback) {
+        showMessage("Please fill in all details.", "error");
+        return;
     }
 
-    if (name.length > 80 || feedback.length > 1000) {
-      reviewStatus.textContent = "કૃપા કરીને વિગતોની મર્યાદા તપાસો.";
-      return;
+    if (selectedRating < 1 || selectedRating > 5) {
+        showMessage("Please select a star rating.", "error");
+        return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
-
-    reviewStatus.textContent = "તમારો રિવ્યૂ સબમિટ થઈ રહ્યો છે...";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
 
     const { error } = await db
-      .from("reviews")
-      .insert([
-        {
-          name: name,
-          rating: rating,
-          service_type: service,
-          review: feedback
-        }
-      ]);
+        .from("reviews")
+        .insert([{
+            name: name,
+            rating: selectedRating,
+            service_type: service,
+            review: feedback
+        }]);
 
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit Review";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Review";
 
     if (error) {
-      console.error("Review submission error:", error);
-      reviewStatus.textContent =
-        "રિવ્યૂ સબમિટ થયો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.";
-      return;
+        console.error("Review submission error:", error);
+        showMessage(
+            "Review submit થઈ શક્યો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+            "error"
+        );
+        return;
     }
 
-    reviewStatus.textContent =
-      "તમારો રિવ્યૂ સફળતાપૂર્વક સબમિટ થયો! આભાર.";
+    showMessage("Thank you! Your review has been submitted successfully.", "success");
 
-    reviewForm.reset();
+    form.reset();
+    selectedRating = 0;
+
+    starButtons.forEach(star => {
+        star.classList.remove("active");
+    });
 
     await loadReviews();
-  });
+});
 
-  // Load reviews when page opens
-  loadReviews();
+/* Initial Load */
+
+loadReviews();
 </script>
 
 </body>
 </html>
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im91dGhmbHNvbXlzeHdnc3N3eXlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDE5NDYsImV4cCI6MjExMTY3Nzk0Nn0.5YIxqOxhW5_zo94u3fwCgMe13N4msb-1USGhqpZVS_0";
