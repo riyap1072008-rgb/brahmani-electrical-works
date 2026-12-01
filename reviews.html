@@ -4,10 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Customer Reviews | Brahmani Electrical Works</title>
-
-<meta name="description" content="Read customer reviews and share your experience with Brahmani Electrical Works, Ankleshwar, Gujarat.">
+<meta name="description" content="Customer reviews for Brahmani Electrical Works, Ankleshwar, Gujarat.">
 
 <style>
 * {
@@ -187,6 +185,7 @@ textarea {
     padding: 22px;
     border-radius: 12px;
     box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    overflow-wrap: anywhere;
 }
 
 .review-card h3 {
@@ -209,7 +208,6 @@ textarea {
 
 .review-text {
     line-height: 1.6;
-    overflow-wrap: anywhere;
 }
 
 .review-date {
@@ -351,10 +349,11 @@ footer span {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://outhflsomysxwgsswyyg.supabase.co";
+const SUPABASE_URL =
+    "https://outhflsomysxwgsswyyg.supabase.co";
 
-/* Public Publishable Key */
-const SUPABASE_KEY = "sb_publishable_2pUerfqAnvvljya5NYDdLg_ll9odWg-";
+const SUPABASE_KEY =
+    "PASTE_YOUR_NEW_PUBLISHABLE_KEY_HERE";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -363,26 +362,41 @@ const db = window.supabase.createClient(
 
 let selectedRating = 0;
 
-const starButtons = document.querySelectorAll("#starBox button");
-const form = document.getElementById("reviewForm");
-const message = document.getElementById("formMessage");
-const submitBtn = document.getElementById("submitBtn");
-const reviewList = document.getElementById("reviewList");
+const starButtons =
+    document.querySelectorAll("#starBox button");
+
+const form =
+    document.getElementById("reviewForm");
+
+const message =
+    document.getElementById("formMessage");
+
+const submitBtn =
+    document.getElementById("submitBtn");
+
+const reviewList =
+    document.getElementById("reviewList");
 
 /* Star Rating */
 
 starButtons.forEach(button => {
     button.addEventListener("click", () => {
-        selectedRating = Number(button.dataset.rating);
+        selectedRating =
+            Number(button.dataset.rating);
 
         starButtons.forEach(star => {
-            const rating = Number(star.dataset.rating);
-            star.classList.toggle("active", rating <= selectedRating);
+            const rating =
+                Number(star.dataset.rating);
+
+            star.classList.toggle(
+                "active",
+                rating <= selectedRating
+            );
         });
     });
 });
 
-/* Message */
+/* Show Message */
 
 function showMessage(text, type) {
     message.textContent = text;
@@ -392,6 +406,7 @@ function showMessage(text, type) {
 /* Load Reviews */
 
 async function loadReviews() {
+
     reviewList.innerHTML =
         '<div class="empty">Loading customer reviews...</div>';
 
@@ -419,32 +434,57 @@ async function loadReviews() {
     reviewList.innerHTML = "";
 
     data.forEach(item => {
-        const card = document.createElement("div");
+
+        const card =
+            document.createElement("div");
+
         card.className = "review-card";
 
-        const name = document.createElement("h3");
+        const name =
+            document.createElement("h3");
+
         name.textContent = item.name;
 
-        const stars = document.createElement("div");
+        const stars =
+            document.createElement("div");
+
         stars.className = "review-stars";
+
         stars.textContent =
-            "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+            "★".repeat(item.rating) +
+            "☆".repeat(5 - item.rating);
 
-        const service = document.createElement("div");
+        const service =
+            document.createElement("div");
+
         service.className = "review-service";
-        service.textContent = item.service_type || "Electrical Service";
 
-        const review = document.createElement("p");
+        service.textContent =
+            item.service_type || "Electrical Service";
+
+        const review =
+            document.createElement("p");
+
         review.className = "review-text";
         review.textContent = item.review;
 
-        const date = document.createElement("div");
+        const date =
+            document.createElement("div");
+
         date.className = "review-date";
+
         date.textContent = item.created_at
             ? new Date(item.created_at).toLocaleDateString("en-IN")
             : "";
 
-        card.append(name, stars, service, review, date);
+        card.append(
+            name,
+            stars,
+            service,
+            review,
+            date
+        );
+
         reviewList.appendChild(card);
     });
 }
@@ -452,61 +492,102 @@ async function loadReviews() {
 /* Submit Review */
 
 form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const name = document.getElementById("customerName").value.trim();
-    const service = document.getElementById("serviceType").value;
-    const feedback = document.getElementById("reviewText").value.trim();
+    const name =
+        document.getElementById("customerName")
+        .value.trim();
+
+    const service =
+        document.getElementById("serviceType")
+        .value;
+
+    const feedback =
+        document.getElementById("reviewText")
+        .value.trim();
 
     if (!name || !service || !feedback) {
-        showMessage("Please fill in all details.", "error");
+        showMessage(
+            "Please fill in all details.",
+            "error"
+        );
         return;
     }
 
     if (selectedRating < 1 || selectedRating > 5) {
-        showMessage("Please select a star rating.", "error");
+        showMessage(
+            "Please select a star rating.",
+            "error"
+        );
         return;
     }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting...";
 
-    const { error } = await db
-        .from("reviews")
-        .insert([{
-            name: name,
-            rating: selectedRating,
-            service_type: service,
-            review: feedback
-        }]);
+    try {
 
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit Review";
+        const { error } = await db
+            .from("reviews")
+            .insert([{
+                name: name,
+                rating: selectedRating,
+                service_type: service,
+                review: feedback
+            }]);
 
-    if (error) {
-        console.error("Review submission error:", error);
+        if (error) {
+            console.error(
+                "Review submission error:",
+                error
+            );
+
+            showMessage(
+                "Review submit થઈ શક્યો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+                "error"
+            );
+
+            return;
+        }
+
         showMessage(
-            "Review submit થઈ શક્યો નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+            "Thank you! Your review has been submitted successfully.",
+            "success"
+        );
+
+        form.reset();
+
+        selectedRating = 0;
+
+        starButtons.forEach(star => {
+            star.classList.remove("active");
+        });
+
+        await loadReviews();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            "કનેક્શન સમસ્યા છે. થોડા સમય પછી ફરી પ્રયાસ કરો.",
             "error"
         );
-        return;
+
+    } finally {
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Review";
+
     }
 
-    showMessage("Thank you! Your review has been submitted successfully.", "success");
-
-    form.reset();
-    selectedRating = 0;
-
-    starButtons.forEach(star => {
-        star.classList.remove("active");
-    });
-
-    await loadReviews();
 });
 
 /* Initial Load */
 
 loadReviews();
+
 </script>
 
 </body>
