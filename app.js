@@ -1,12 +1,13 @@
+
 document.addEventListener("DOMContentLoaded", function () {
-  // Current year in footer
+  // Footer year
   const yearElement = document.getElementById("year");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  // Mobile navigation
+  // Mobile navigation - supports both .nav and .nav-links
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Language selector: Gujarati, English, Hindi
+  // Language selector
   const languageSelect = document.getElementById("languageSelect");
 
   function applyLanguage(language) {
@@ -39,19 +40,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.documentElement.lang = language;
 
-    // Translate all elements with data-en, data-gu or data-hi
-    document.querySelectorAll("[data-" + language + "]").forEach(
-      function (element) {
-        const translatedText =
-          element.getAttribute("data-" + language);
+    document.querySelectorAll("[data-" + language + "]").forEach(function (element) {
+      const translatedText = element.getAttribute("data-" + language);
 
-        if (translatedText !== null) {
+      if (translatedText !== null) {
+        // Preserve nested HTML elements where present
+        if (element.children.length > 0) {
+          element.innerHTML = translatedText;
+        } else {
           element.textContent = translatedText;
         }
       }
-    );
+    });
 
-    // Translate placeholders
     document.querySelectorAll("[data-placeholder-" + language + "]")
       .forEach(function (element) {
         element.placeholder =
@@ -62,7 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
       languageSelect.value = language;
     }
 
-    // Let pages such as order.html update dynamic dropdowns
     document.dispatchEvent(
       new CustomEvent("websiteLanguageChanged", {
         detail: { language: language }
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       localStorage.setItem("bew-language", language);
     } catch (error) {
-      // Language switching still works without browser storage.
+      // Storage may be unavailable.
     }
   }
 
@@ -85,19 +85,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (languageSelect) {
-    languageSelect.value = savedLanguage;
-  }
-
-  applyLanguage(savedLanguage);
-
-  if (languageSelect) {
     languageSelect.addEventListener("change", function () {
       applyLanguage(languageSelect.value);
     });
   }
 
+  applyLanguage(savedLanguage);
+
   // Dark / Light theme
   const themeToggle = document.getElementById("themeToggle");
+
   let darkMode = false;
 
   try {
@@ -123,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       localStorage.setItem("bew-theme", isDark ? "dark" : "light");
     } catch (error) {
-      // Theme still works without browser storage.
+      // Theme works without storage.
     }
   }
 
@@ -141,7 +138,9 @@ document.addEventListener("DOMContentLoaded", function () {
     window.location.pathname.split("/").pop() || "index.html";
 
   document.querySelectorAll("#mainNav a").forEach(function (link) {
-    if (link.getAttribute("href") === currentPage) {
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
       link.classList.add("active");
       link.setAttribute("aria-current", "page");
     }
@@ -171,10 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cleanNumber +
         "?text=" +
         encodeURIComponent(
-          String(
-            message ||
-            "Hello, I need electrical service in Ankleshwar."
-          )
+          String(message || "Hello, I need electrical service in Ankleshwar.")
         );
 
       window.open(url, "_blank", "noopener,noreferrer");
