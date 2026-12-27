@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Customer Reviews | Brahmani Electrical Works</title>
+<meta name="description" content="Read and share customer reviews for Brahmani Electrical Works in Ankleshwar.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -47,6 +48,10 @@ nav a {
   font-size: 14px;
 }
 
+nav a:hover {
+  color: #e0b85c;
+}
+
 .hero {
   background: linear-gradient(135deg, #071426, #17365d);
   color: white;
@@ -57,6 +62,10 @@ nav a {
 .hero h1 {
   color: #e0b85c;
   margin-bottom: 12px;
+}
+
+.hero p {
+  margin-top: 7px;
 }
 
 .container {
@@ -130,11 +139,13 @@ textarea {
 
 .submit-btn:disabled {
   opacity: .6;
+  cursor: not-allowed;
 }
 
 #message {
   margin-top: 15px;
   overflow-wrap: anywhere;
+  line-height: 1.6;
 }
 
 .review-card {
@@ -182,6 +193,10 @@ footer {
   .card {
     padding: 18px;
   }
+
+  nav {
+    gap: 12px;
+  }
 }
 </style>
 </head>
@@ -190,8 +205,9 @@ footer {
 
 <header>
   <h2>⚡ BRAHMANI ELECTRICAL WORKS</h2>
+
   <nav>
-    <a href="index.html">Home</a>
+    <a href="home.html">Home</a>
     <a href="services.html">Services</a>
     <a href="order.html">Book Service</a>
     <a href="track.html">Track Order</a>
@@ -218,15 +234,17 @@ footer {
         maxlength="80" placeholder="Enter your name" required>
 
       <label>Your Rating</label>
+
       <div class="stars" id="starButtons">
-        <button type="button" data-rating="1">★</button>
-        <button type="button" data-rating="2">★</button>
-        <button type="button" data-rating="3">★</button>
-        <button type="button" data-rating="4">★</button>
-        <button type="button" data-rating="5">★</button>
+        <button type="button" data-rating="1" aria-label="1 star">★</button>
+        <button type="button" data-rating="2" aria-label="2 stars">★</button>
+        <button type="button" data-rating="3" aria-label="3 stars">★</button>
+        <button type="button" data-rating="4" aria-label="4 stars">★</button>
+        <button type="button" data-rating="5" aria-label="5 stars">★</button>
       </div>
 
       <label for="serviceType">Select Service</label>
+
       <select id="serviceType" required>
         <option value="">Select Service</option>
         <option>Electrical Wiring</option>
@@ -239,6 +257,7 @@ footer {
       </select>
 
       <label for="reviewText">Your Review</label>
+
       <textarea id="reviewText" maxlength="1000"
         placeholder="Write your experience..." required></textarea>
 
@@ -247,11 +266,13 @@ footer {
       </button>
 
       <p id="message" role="status" aria-live="polite"></p>
+
     </form>
   </section>
 
   <section class="card">
     <h2>💬 What Our Customers Say</h2>
+
     <div id="reviewList">
       <p class="empty">Loading customer reviews...</p>
     </div>
@@ -260,7 +281,7 @@ footer {
 </main>
 
 <footer>
-  <p>© 2026 <span>Brahmani Electrical Works</span></p>
+  <p>© <span id="year"></span> <span>Brahmani Electrical Works</span></p>
   <p>Trusted Electrical Services in Ankleshwar</p>
 </footer>
 
@@ -280,6 +301,9 @@ const reviewForm = document.getElementById("reviewForm");
 const reviewList = document.getElementById("reviewList");
 const message = document.getElementById("message");
 const submitBtn = document.getElementById("submitBtn");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 let selectedRating = 0;
 
@@ -357,7 +381,7 @@ async function loadReviews() {
   } catch (error) {
     console.error(error);
     reviewList.textContent =
-      "Reviews load error: " + error.message;
+      "Unable to load reviews right now. Please try again later.";
   }
 }
 
@@ -374,11 +398,13 @@ reviewForm.addEventListener("submit", async event => {
     document.getElementById("reviewText").value.trim();
 
   if (!name || !service || !feedback) {
+    message.style.color = "red";
     message.textContent = "Please fill all fields.";
     return;
   }
 
   if (selectedRating < 1 || selectedRating > 5) {
+    message.style.color = "red";
     message.textContent = "Please select your star rating.";
     return;
   }
@@ -416,7 +442,7 @@ reviewForm.addEventListener("submit", async event => {
     console.error(error);
     message.style.color = "red";
     message.textContent =
-      "Review Submit Error: " + error.message;
+      "Unable to submit your review. Please try again later.";
   }
 
   submitBtn.disabled = false;
