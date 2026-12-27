@@ -4,17 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Brahmani Electrical Works | Electrician in Ankleshwar</title>
-<meta name="description" content="Brahmani Electrical Works provides electrical wiring, repair, inverter and fitting services in Ankleshwar, Gujarat.">
+<title>Customer Reviews | Brahmani Electrical Works</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
@@ -23,23 +21,24 @@ body {
   color: #17243a;
 }
 
-header {
+header, footer {
   background: #071426;
   color: white;
-  padding: 18px 5%;
   text-align: center;
+  padding: 22px 12px;
 }
 
-header h2 {
+header h2, footer span {
   color: #e0b85c;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 15px;
+  margin-top: 12px;
 }
 
 nav a {
@@ -48,76 +47,97 @@ nav a {
   font-size: 14px;
 }
 
-nav a:hover {
-  color: #e0b85c;
-}
-
 .hero {
   background: linear-gradient(135deg, #071426, #17365d);
   color: white;
   text-align: center;
-  padding: 75px 15px;
+  padding: 45px 12px;
 }
 
 .hero h1 {
   color: #e0b85c;
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  margin: 10px 0;
-  line-height: 1.6;
-}
-
-.btn {
-  display: inline-block;
-  background: #e0b85c;
-  color: #071426;
-  padding: 13px 24px;
-  margin: 15px 5px 0;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
+  margin-bottom: 12px;
 }
 
 .container {
   width: 90%;
-  max-width: 1100px;
-  margin: 40px auto;
-}
-
-.section-title {
-  text-align: center;
-  color: #102746;
-  margin-bottom: 25px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  max-width: 850px;
+  margin: 30px auto;
 }
 
 .card {
   background: white;
   padding: 24px;
   border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.07);
 }
 
-.card h3 {
+h2 {
   color: #102746;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
-.card p {
-  line-height: 1.6;
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd3df;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.stars button {
+  border: none;
+  background: none;
+  font-size: 34px;
+  color: #cbd0d8;
+  cursor: pointer;
+}
+
+.stars button.active {
+  color: #f2b51b;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #c99c37;
+  color: #071426;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: .6;
+}
+
+#message {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
 }
 
 .review-card {
-  background: white;
   border: 1px solid #e2e6ed;
   padding: 18px;
   border-radius: 10px;
@@ -153,50 +173,12 @@ nav a:hover {
   color: #68768a;
 }
 
-.error {
-  color: #b42318;
-  text-align: center;
-  padding: 15px;
-  overflow-wrap: anywhere;
-}
-
-.call-section {
-  background: #102746;
-  color: white;
-  text-align: center;
-  padding: 35px 15px;
-}
-
-.call-section h2 {
-  color: #e0b85c;
-  margin-bottom: 12px;
-}
-
 footer {
-  background: #071426;
-  color: white;
-  text-align: center;
-  padding: 25px 10px;
   line-height: 1.8;
+  margin-top: 40px;
 }
 
-footer span {
-  color: #e0b85c;
-}
-
-@media(max-width: 600px) {
-  .hero h1 {
-    font-size: 27px;
-  }
-
-  nav {
-    gap: 12px;
-  }
-
-  nav a {
-    font-size: 13px;
-  }
-
+@media(max-width:600px) {
   .card {
     padding: 18px;
   }
@@ -208,7 +190,6 @@ footer span {
 
 <header>
   <h2>⚡ BRAHMANI ELECTRICAL WORKS</h2>
-
   <nav>
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
@@ -220,104 +201,67 @@ footer span {
 </header>
 
 <section class="hero">
-  <h1>Welcome to Brahmani Electrical Works</h1>
-  <p>Professional Electrical Services in Ankleshwar, Gujarat</p>
-  <p>Licensed Electrician | Trusted Service | Affordable Rates</p>
-
-  <a class="btn" href="order.html">Book a Service</a>
-  <a class="btn" href="https://wa.me/919426521721">WhatsApp Us</a>
+  <h1>Customer Reviews</h1>
+  <p>Your Feedback Makes Our Service Better!</p>
+  <p>Professional Electrical Services • Ankleshwar</p>
 </section>
 
-<main>
+<main class="container">
 
-<section class="container">
-  <h2 class="section-title">Why Choose Us?</h2>
+  <section class="card">
+    <h2>⭐ Share Your Experience</h2>
 
-  <div class="grid">
-    <div class="card">
-      <h3>⚡ Licensed Electrician</h3>
-      <p>Professional electrical services by a licensed electrician.</p>
+    <form id="reviewForm">
+
+      <label for="customerName">Your Name</label>
+      <input type="text" id="customerName"
+        maxlength="80" placeholder="Enter your name" required>
+
+      <label>Your Rating</label>
+      <div class="stars" id="starButtons">
+        <button type="button" data-rating="1">★</button>
+        <button type="button" data-rating="2">★</button>
+        <button type="button" data-rating="3">★</button>
+        <button type="button" data-rating="4">★</button>
+        <button type="button" data-rating="5">★</button>
+      </div>
+
+      <label for="serviceType">Select Service</label>
+      <select id="serviceType" required>
+        <option value="">Select Service</option>
+        <option>Electrical Wiring</option>
+        <option>Light & Fan Fitting</option>
+        <option>Inverter Work</option>
+        <option>Electrical Repairing</option>
+        <option>Home Electrical Work</option>
+        <option>Shop & Office Work</option>
+        <option>Other Electrical Work</option>
+      </select>
+
+      <label for="reviewText">Your Review</label>
+      <textarea id="reviewText" maxlength="1000"
+        placeholder="Write your experience..." required></textarea>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Submit Review
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>💬 What Our Customers Say</h2>
+    <div id="reviewList">
+      <p class="empty">Loading customer reviews...</p>
     </div>
-
-    <div class="card">
-      <h3>🛠️ Quality Work</h3>
-      <p>Reliable electrical installation and repair services.</p>
-    </div>
-
-    <div class="card">
-      <h3>💰 Affordable Rates</h3>
-      <p>Reasonable service charges and trusted work.</p>
-    </div>
-
-    <div class="card">
-      <h3>📍 Ankleshwar</h3>
-      <p>Electrical services for homes, shops and offices in Ankleshwar.</p>
-    </div>
-  </div>
-</section>
-
-<section class="container">
-  <h2 class="section-title">Our Services</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>House Wiring</h3>
-      <p>Electrical wiring and installation for homes.</p>
-    </div>
-
-    <div class="card">
-      <h3>Light & Fan Fitting</h3>
-      <p>Installation and fitting of lights and fans.</p>
-    </div>
-
-    <div class="card">
-      <h3>Electrical Repair</h3>
-      <p>Electrical fault checking and repair services.</p>
-    </div>
-
-    <div class="card">
-      <h3>Inverter Work</h3>
-      <p>Inverter installation and related electrical work.</p>
-    </div>
-
-    <div class="card">
-      <h3>Home Electrical Work</h3>
-      <p>Electrical maintenance and home services.</p>
-    </div>
-
-    <div class="card">
-      <h3>Shop & Office Work</h3>
-      <p>Electrical fitting and maintenance for shops and offices.</p>
-    </div>
-  </div>
-</section>
-
-<section class="container" id="customerReviews">
-  <h2 class="section-title">⭐ Customer Reviews</h2>
-
-  <div id="reviewList">
-    <p class="empty">Loading customer reviews...</p>
-  </div>
-
-  <div style="text-align:center;">
-    <a class="btn" href="reviews.html">View All Reviews & Give Review</a>
-  </div>
-</section>
-
-<section class="call-section">
-  <h2>Need an Electrician?</h2>
-  <p>Contact Brahmani Electrical Works today!</p>
-
-  <a class="btn" href="tel:9426521721">Call: 9426521721</a>
-  <a class="btn" href="tel:7043731721">Call: 7043731721</a>
-</section>
+  </section>
 
 </main>
 
 <footer>
   <p>© 2026 <span>Brahmani Electrical Works</span></p>
   <p>Trusted Electrical Services in Ankleshwar</p>
-  <p>Website Designed with Care</p>
 </footer>
 
 <script>
@@ -332,7 +276,28 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+const reviewForm = document.getElementById("reviewForm");
 const reviewList = document.getElementById("reviewList");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+let selectedRating = 0;
+
+const starButtons =
+  document.querySelectorAll("#starButtons button");
+
+starButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    selectedRating = Number(button.dataset.rating);
+
+    starButtons.forEach(star => {
+      star.classList.toggle(
+        "active",
+        Number(star.dataset.rating) <= selectedRating
+      );
+    });
+  });
+});
 
 async function loadReviews() {
   reviewList.innerHTML =
@@ -342,18 +307,15 @@ async function loadReviews() {
     const { data, error } = await db
       .from("reviews")
       .select("id, name, rating, review, service_type, created_at")
-      .order("created_at", { ascending: false })
-      .limit(3);
+      .order("created_at", { ascending: false });
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     reviewList.innerHTML = "";
 
     if (!data || data.length === 0) {
       reviewList.innerHTML =
-        '<p class="empty">No reviews yet. Be the first to share your experience!</p>';
+        '<p class="empty">No reviews yet.</p>';
       return;
     }
 
@@ -368,8 +330,7 @@ async function loadReviews() {
       stars.className = "review-stars";
 
       const rating = Math.max(
-        0,
-        Math.min(5, Number(item.rating) || 0)
+        0, Math.min(5, Number(item.rating) || 0)
       );
 
       stars.textContent =
@@ -394,18 +355,73 @@ async function loadReviews() {
     });
 
   } catch (error) {
-    console.error("Review loading error:", error);
-
-    reviewList.innerHTML = "";
-
-    const errorBox = document.createElement("p");
-    errorBox.className = "error";
-    errorBox.textContent =
+    console.error(error);
+    reviewList.textContent =
       "Reviews load error: " + error.message;
-
-    reviewList.appendChild(errorBox);
   }
 }
+
+reviewForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name =
+    document.getElementById("customerName").value.trim();
+
+  const service =
+    document.getElementById("serviceType").value;
+
+  const feedback =
+    document.getElementById("reviewText").value.trim();
+
+  if (!name || !service || !feedback) {
+    message.textContent = "Please fill all fields.";
+    return;
+  }
+
+  if (selectedRating < 1 || selectedRating > 5) {
+    message.textContent = "Please select your star rating.";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+  message.textContent = "";
+
+  try {
+    const { error } = await db
+      .from("reviews")
+      .insert([{
+        name: name,
+        rating: selectedRating,
+        service_type: service,
+        review: feedback
+      }]);
+
+    if (error) throw error;
+
+    message.style.color = "green";
+    message.textContent =
+      "Thank you! Your review has been submitted successfully.";
+
+    reviewForm.reset();
+    selectedRating = 0;
+
+    starButtons.forEach(star => {
+      star.classList.remove("active");
+    });
+
+    await loadReviews();
+
+  } catch (error) {
+    console.error(error);
+    message.style.color = "red";
+    message.textContent =
+      "Review Submit Error: " + error.message;
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit Review";
+});
 
 loadReviews();
 </script>
