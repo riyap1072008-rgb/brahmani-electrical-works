@@ -12,15 +12,15 @@
 <body>
   <header class="site-header">
     <div class="container nav-container">
-      <a class="logo" href="index.html">
+      <a class="logo" href="home.html">
         <span class="logo-icon">⚡</span>
         <span>Brahmani Electrical Works</span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
+      <nav class="nav-links" id="mainNav">
+        <a href="home.html">Home</a>
         <a href="services.html">Services</a>
         <a href="order.html">Book Service</a>
         <a href="track.html">Track Request</a>
@@ -223,9 +223,27 @@
         return;
       }
 
-      if (mapLink && !/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl\/)/i.test(mapLink)) {
-        alert("Please enter a valid Google Maps link, or leave the field empty.");
-        return;
+      if (mapLink) {
+        try {
+          const parsedUrl = new URL(mapLink);
+          const host = parsedUrl.hostname.toLowerCase();
+
+          const isGoogleMaps =
+            host === "maps.app.goo.gl" ||
+            host === "goo.gl" ||
+            host === "google.com" ||
+            host.endsWith(".google.com") ||
+            host === "google.co.in" ||
+            host.endsWith(".google.co.in");
+
+          if (parsedUrl.protocol !== "https:" || !isGoogleMaps) {
+            alert("Please enter a valid Google Maps link, or leave the field empty.");
+            return;
+          }
+        } catch (error) {
+          alert("Please enter a valid Google Maps link, or leave the field empty.");
+          return;
+        }
       }
 
       const text =
