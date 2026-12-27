@@ -210,7 +210,7 @@ footer span {
   <h2>⚡ BRAHMANI ELECTRICAL WORKS</h2>
 
   <nav>
-    <a href="index.html">Home</a>
+    <a href="home.html">Home</a>
     <a href="services.html">Services</a>
     <a href="order.html">Book Service</a>
     <a href="track.html">Track Order</a>
@@ -315,12 +315,15 @@ footer span {
 </main>
 
 <footer>
-  <p>© 2026 <span>Brahmani Electrical Works</span></p>
+  <p>© <span id="currentYear"></span> <span>Brahmani Electrical Works</span></p>
   <p>Trusted Electrical Services in Ankleshwar</p>
   <p>Website Designed with Care</p>
 </footer>
 
 <script>
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
 const SUPABASE_URL =
   "https://outhflsomysxwgsswyyg.supabase.co";
 
@@ -394,14 +397,8 @@ async function loadReviews() {
   } catch (error) {
     console.error("Review loading error:", error);
 
-    reviewList.innerHTML = "";
-
-    const errorBox = document.createElement("p");
-    errorBox.className = "error";
-    errorBox.textContent =
-      "Reviews load error: " + error.message;
-
-    reviewList.appendChild(errorBox);
+    reviewList.innerHTML =
+      '<p class="empty">Customer reviews are temporarily unavailable. Please try again later.</p>';
   }
 }
 
