@@ -149,6 +149,16 @@ footer a {
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome {
+    animation: none;
+  }
+
+  .enter {
+    transition: none;
+  }
+}
 </style>
 </head>
 
@@ -168,9 +178,14 @@ footer a {
   <div class="line"></div>
 
   <div class="languages">
-    <button class="active" onclick="changeLanguage('en', this)">English</button>
-    <button onclick="changeLanguage('gu', this)">ગુજરાતી</button>
-    <button onclick="changeLanguage('hi', this)">हिन्दी</button>
+    <button type="button" data-language="en"
+      onclick="changeLanguage('en')">English</button>
+
+    <button type="button" data-language="gu"
+      onclick="changeLanguage('gu')">ગુજરાતી</button>
+
+    <button type="button" data-language="hi"
+      onclick="changeLanguage('hi')">हिन्दी</button>
   </div>
 
   <h2 id="welcomeTitle">Welcome to Our Website!</h2>
@@ -194,16 +209,19 @@ footer a {
 <footer>
   <strong>⚡ BRAHMANI ELECTRICAL WORKS</strong>
   <p id="footerText">Trusted Electrical Services in Ankleshwar</p>
+
   <p>
     <span id="callText">Call:</span>
     <a href="tel:9426521721">9426521721</a>
     |
     <a href="tel:7043731721">7043731721</a>
   </p>
+
   <p>
     <a href="https://wa.me/919426521721">WhatsApp Us</a>
   </p>
-  <p>© 2026 Brahmani Electrical Works</p>
+
+  <p>© <span id="currentYear"></span> Brahmani Electrical Works</p>
   <p id="creditText">Website Designed by Riya Prajapati</p>
 </footer>
 
@@ -240,8 +258,12 @@ const translations = {
   }
 };
 
-function changeLanguage(language, button) {
+function changeLanguage(language) {
   const t = translations[language];
+
+  if (!t) return;
+
+  document.documentElement.lang = language;
 
   document.getElementById("welcomeTitle").textContent = t.title;
   document.getElementById("ownerText").textContent = t.owner;
@@ -251,12 +273,39 @@ function changeLanguage(language, button) {
   document.getElementById("callText").textContent = t.call;
   document.getElementById("creditText").textContent = t.credit;
 
-  document.querySelectorAll(".languages button").forEach(btn => {
-    btn.classList.remove("active");
+  document.querySelectorAll(".languages button").forEach(button => {
+    const isActive = button.dataset.language === language;
+
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", isActive);
   });
 
-  button.classList.add("active");
+  try {
+    localStorage.setItem("bew-welcome-language", language);
+  } catch (error) {
+    console.log("Language preference could not be saved.");
+  }
 }
+
+// Current year
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+// Load previously selected language
+let savedLanguage = "en";
+
+try {
+  const storedLanguage =
+    localStorage.getItem("bew-welcome-language");
+
+  if (translations[storedLanguage]) {
+    savedLanguage = storedLanguage;
+  }
+} catch (error) {
+  console.log("Saved language could not be loaded.");
+}
+
+changeLanguage(savedLanguage);
 </script>
 
 </body>
