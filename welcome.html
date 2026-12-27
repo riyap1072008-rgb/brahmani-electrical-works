@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Welcome | Brahmani Electrical Works</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #050d1b, #102c4d, #071426);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome {
+  flex: 1;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 18px;
+  animation: appear 1.2s ease;
+}
+
+.logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid #e0b85c;
+  padding: 8px;
+  background: white;
+  box-shadow: 0 0 30px #c99c3780;
+  margin-bottom: 22px;
+}
+
+h1 {
+  color: #e0b85c;
+  font-size: clamp(30px, 6vw, 52px);
+  letter-spacing: 2px;
+}
+
+h2 {
+  margin-top: 8px;
+  font-size: clamp(19px, 4vw, 28px);
+}
+
+.line {
+  width: 100px;
+  height: 4px;
+  background: #e0b85c;
+  margin: 22px auto;
+  border-radius: 10px;
+}
+
+.languages {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 22px 0;
+}
+
+.languages button {
+  padding: 10px 18px;
+  border: 1px solid #e0b85c;
+  background: transparent;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.languages button.active,
+.languages button:hover {
+  background: #e0b85c;
+  color: #071426;
+}
+
+.message {
+  max-width: 650px;
+  line-height: 1.9;
+  color: #e2e9f2;
+  font-size: 16px;
+}
+
+.owner {
+  color: #e0b85c;
+  font-weight: bold;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.enter {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 16px 40px;
+  background: #e0b85c;
+  color: #071426;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.enter:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+footer {
+  background: #030914;
+  border-top: 1px solid #c99c37;
+  text-align: center;
+  padding: 25px 12px;
+  line-height: 1.9;
+  color: #d5dce8;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #e0b85c;
+}
+
+footer a {
+  color: #e0b85c;
+  text-decoration: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="welcome">
+
+  <img
+    src="Screenshot%202026-12-07%20192536.png"
+    alt="Brahmani Electrical Works Logo"
+    class="logo"
+  >
+
+  <h1>BRAHMANI</h1>
+  <h2>ELECTRICAL WORKS</h2>
+
+  <div class="line"></div>
+
+  <div class="languages">
+    <button class="active" onclick="changeLanguage('en', this)">English</button>
+    <button onclick="changeLanguage('gu', this)">ગુજરાતી</button>
+    <button onclick="changeLanguage('hi', this)">हिन्दी</button>
+  </div>
+
+  <h2 id="welcomeTitle">Welcome to Our Website!</h2>
+
+  <p class="owner" id="ownerText">
+    A Special Welcome from Kiran Prajapati
+  </p>
+
+  <p class="message" id="welcomeMessage">
+    We are delighted to welcome you to Brahmani Electrical Works.
+    We are committed to providing you with reliable, quality
+    electrical services. Thank you for visiting us!
+  </p>
+
+  <a href="index.html" class="enter" id="enterButton">
+    ENTER WEBSITE →
+  </a>
+
+</main>
+
+<footer>
+  <strong>⚡ BRAHMANI ELECTRICAL WORKS</strong>
+  <p id="footerText">Trusted Electrical Services in Ankleshwar</p>
+  <p>
+    <span id="callText">Call:</span>
+    <a href="tel:9426521721">9426521721</a>
+    |
+    <a href="tel:7043731721">7043731721</a>
+  </p>
+  <p>
+    <a href="https://wa.me/919426521721">WhatsApp Us</a>
+  </p>
+  <p>© 2026 Brahmani Electrical Works</p>
+  <p id="creditText">Website Designed by Riya Prajapati</p>
+</footer>
+
+<script>
+const translations = {
+  en: {
+    title: "Welcome to Our Website!",
+    owner: "A Special Welcome from Kiran Prajapati",
+    message: "We are delighted to welcome you to Brahmani Electrical Works. We are committed to providing you with reliable, quality electrical services. Thank you for visiting us!",
+    enter: "ENTER WEBSITE →",
+    footer: "Trusted Electrical Services in Ankleshwar",
+    call: "Call:",
+    credit: "Website Designed by Riya Prajapati"
+  },
+
+  gu: {
+    title: "અમારી વેબસાઇટ પર આપનું સ્વાગત છે!",
+    owner: "કિરણ પ્રજાપતિ તરફથી હાર્દિક સ્વાગત",
+    message: "Brahmani Electrical Works ની વેબસાઇટ પર તમારું સ્વાગત કરતાં અમને ખૂબ આનંદ થાય છે. તમને વિશ્વસનીય અને ગુણવત્તાયુક્ત ઇલેક્ટ્રિકલ સર્વિસ આપવાનો અમારો પ્રયાસ રહેશે. અમારી મુલાકાત લેવા બદલ ખૂબ ખૂબ આભાર!",
+    enter: "વેબસાઇટમાં પ્રવેશ કરો →",
+    footer: "અંકલેશ્વરમાં વિશ્વસનીય ઇલેક્ટ્રિકલ સર્વિસ",
+    call: "કૉલ કરો:",
+    credit: "Website Designed by Riya Prajapati"
+  },
+
+  hi: {
+    title: "हमारी वेबसाइट पर आपका स्वागत है!",
+    owner: "किरण प्रजापति की ओर से हार्दिक स्वागत",
+    message: "Brahmani Electrical Works की वेबसाइट पर आपका स्वागत करते हुए हमें बहुत खुशी हो रही है। हम आपको भरोसेमंद और अच्छी गुणवत्ता वाली इलेक्ट्रिकल सर्विस देने का पूरा प्रयास करेंगे। हमारी वेबसाइट पर आने के लिए धन्यवाद!",
+    enter: "वेबसाइट में प्रवेश करें →",
+    footer: "अंकलेश्वर में भरोसेमंद इलेक्ट्रिकल सर्विस",
+    call: "कॉल करें:",
+    credit: "Website Designed by Riya Prajapati"
+  }
+};
+
+function changeLanguage(language, button) {
+  const t = translations[language];
+
+  document.getElementById("welcomeTitle").textContent = t.title;
+  document.getElementById("ownerText").textContent = t.owner;
+  document.getElementById("welcomeMessage").textContent = t.message;
+  document.getElementById("enterButton").textContent = t.enter;
+  document.getElementById("footerText").textContent = t.footer;
+  document.getElementById("callText").textContent = t.call;
+  document.getElementById("creditText").textContent = t.credit;
+
+  document.querySelectorAll(".languages button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+</script>
+
+</body>
+</html>
