@@ -5,7 +5,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Welcome | Brahmani Electrical Works</title>
+<!-- SEO TITLE -->
+<title>Electrician in Ankleshwar | Brahmani Electrical Works</title>
+
+<!-- SEO DESCRIPTION -->
+<meta name="description" content="Welcome to Brahmani Electrical Works, Ankleshwar. Contact us for electrical services including house wiring, electrical repair, inverter work, light and fan fitting.">
+
+<!-- SEO KEYWORDS -->
+<meta name="keywords" content="Brahmani Electrical Works, Electrician in Ankleshwar, Electrical Services Ankleshwar, Electrician Near Me, House Wiring, Electrical Repair, Inverter Work, Light Fan Fitting, Licensed Electrician">
+
+<meta name="author" content="Brahmani Electrical Works">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#071426">
+
+<!-- CANONICAL -->
+<link rel="canonical" href="https://riyap1072008-rgb.github.io/brahmani-electrical-works/">
+
+<!-- SOCIAL SHARING -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brahmani Electrical Works | Electrician in Ankleshwar">
+<meta property="og:description" content="Trusted electrical services in Ankleshwar, Gujarat. House wiring, electrical repair, inverter work and fitting services.">
+<meta property="og:url" content="https://riyap1072008-rgb.github.io/brahmani-electrical-works/">
+<meta property="og:site_name" content="Brahmani Electrical Works">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brahmani Electrical Works | Ankleshwar">
+<meta name="twitter:description" content="Professional electrical services in Ankleshwar, Gujarat.">
+
+<!-- LOCAL BUSINESS INFORMATION -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Electrician",
+  "name": "Brahmani Electrical Works",
+  "url": "https://riyap1072008-rgb.github.io/brahmani-electrical-works/",
+  "description": "Electrical services in Ankleshwar, Gujarat, including house wiring, electrical repair, inverter work, light and fan fitting.",
+  "telephone": "+91-9426521721",
+  "areaServed": {
+    "@type": "City",
+    "name": "Ankleshwar"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ankleshwar",
+    "addressRegion": "Gujarat",
+    "addressCountry": "IN"
+  }
+}
+</script>
 
 <style>
 * {
@@ -96,6 +143,14 @@ h2 {
   font-size: 16px;
 }
 
+.services-text {
+  max-width: 650px;
+  margin-top: 12px;
+  line-height: 1.8;
+  color: #e0b85c;
+  font-size: 14px;
+}
+
 .owner {
   color: #e0b85c;
   font-weight: bold;
@@ -179,13 +234,16 @@ footer a {
 
   <div class="languages">
     <button type="button" data-language="en"
-      onclick="changeLanguage('en')">English</button>
+      onclick="changeLanguage('en')"
+      aria-pressed="true">English</button>
 
     <button type="button" data-language="gu"
-      onclick="changeLanguage('gu')">ગુજરાતી</button>
+      onclick="changeLanguage('gu')"
+      aria-pressed="false">ગુજરાતી</button>
 
     <button type="button" data-language="hi"
-      onclick="changeLanguage('hi')">हिन्दी</button>
+      onclick="changeLanguage('hi')"
+      aria-pressed="false">हिन्दी</button>
   </div>
 
   <h2 id="welcomeTitle">Welcome to Our Website!</h2>
@@ -196,8 +254,13 @@ footer a {
 
   <p class="message" id="welcomeMessage">
     We are delighted to welcome you to Brahmani Electrical Works.
-    We are committed to providing you with reliable, quality
-    electrical services. Thank you for visiting us!
+    We are committed to providing reliable and quality electrical
+    services in Ankleshwar, Gujarat. Thank you for visiting us!
+  </p>
+
+  <p class="services-text" id="servicesText">
+    House Wiring | Electrical Repair | Inverter Work |
+    Light & Fan Fitting | Home Electrical Services
   </p>
 
   <a href="home.html" class="enter" id="enterButton">
@@ -208,7 +271,10 @@ footer a {
 
 <footer>
   <strong>⚡ BRAHMANI ELECTRICAL WORKS</strong>
-  <p id="footerText">Trusted Electrical Services in Ankleshwar</p>
+
+  <p id="footerText">
+    Trusted Electrical Services in Ankleshwar
+  </p>
 
   <p>
     <span id="callText">Call:</span>
@@ -230,7 +296,8 @@ const translations = {
   en: {
     title: "Welcome to Our Website!",
     owner: "A Special Welcome from Kiran Prajapati",
-    message: "We are delighted to welcome you to Brahmani Electrical Works. We are committed to providing you with reliable, quality electrical services. Thank you for visiting us!",
+    message: "We are delighted to welcome you to Brahmani Electrical Works. We are committed to providing reliable and quality electrical services in Ankleshwar, Gujarat. Thank you for visiting us!",
+    services: "House Wiring | Electrical Repair | Inverter Work | Light & Fan Fitting | Home Electrical Services",
     enter: "ENTER WEBSITE →",
     footer: "Trusted Electrical Services in Ankleshwar",
     call: "Call:",
@@ -240,7 +307,8 @@ const translations = {
   gu: {
     title: "અમારી વેબસાઇટ પર આપનું સ્વાગત છે!",
     owner: "કિરણ પ્રજાપતિ તરફથી હાર્દિક સ્વાગત",
-    message: "Brahmani Electrical Works ની વેબસાઇટ પર તમારું સ્વાગત કરતાં અમને ખૂબ આનંદ થાય છે. તમને વિશ્વસનીય અને ગુણવત્તાયુક્ત ઇલેક્ટ્રિકલ સર્વિસ આપવાનો અમારો પ્રયાસ રહેશે. અમારી મુલાકાત લેવા બદલ ખૂબ ખૂબ આભાર!",
+    message: "Brahmani Electrical Works ની વેબસાઇટ પર તમારું સ્વાગત કરતાં અમને ખૂબ આનંદ થાય છે. અંકલેશ્વર અને આસપાસના વિસ્તારમાં વિશ્વસનીય અને ગુણવત્તાયુક્ત ઇલેક્ટ્રિકલ સર્વિસ આપવાનો અમારો પ્રયાસ રહેશે. મુલાકાત લેવા બદલ આભાર!",
+    services: "ઘરનું વાયરિંગ | ઇલેક્ટ્રિકલ રિપેરિંગ | ઇન્વર્ટરનું કામ | લાઇટ અને પંખાનું ફિટિંગ | ઘરેલું ઇલેક્ટ્રિકલ સર્વિસ",
     enter: "વેબસાઇટમાં પ્રવેશ કરો →",
     footer: "અંકલેશ્વરમાં વિશ્વસનીય ઇલેક્ટ્રિકલ સર્વિસ",
     call: "કૉલ કરો:",
@@ -250,7 +318,8 @@ const translations = {
   hi: {
     title: "हमारी वेबसाइट पर आपका स्वागत है!",
     owner: "किरण प्रजापति की ओर से हार्दिक स्वागत",
-    message: "Brahmani Electrical Works की वेबसाइट पर आपका स्वागत करते हुए हमें बहुत खुशी हो रही है। हम आपको भरोसेमंद और अच्छी गुणवत्ता वाली इलेक्ट्रिकल सर्विस देने का पूरा प्रयास करेंगे। हमारी वेबसाइट पर आने के लिए धन्यवाद!",
+    message: "Brahmani Electrical Works की वेबसाइट पर आपका स्वागत है। हम अंकलेश्वर में भरोसेमंद और अच्छी गुणवत्ता वाली इलेक्ट्रिकल सर्विस देने का प्रयास करते हैं। हमारी वेबसाइट पर आने के लिए धन्यवाद!",
+    services: "घर की वायरिंग | इलेक्ट्रिकल रिपेयर | इन्वर्टर का काम | लाइट और पंखे की फिटिंग | घरेलू इलेक्ट्रिकल सर्विस",
     enter: "वेबसाइट में प्रवेश करें →",
     footer: "अंकलेश्वर में भरोसेमंद इलेक्ट्रिकल सर्विस",
     call: "कॉल करें:",
@@ -268,6 +337,7 @@ function changeLanguage(language) {
   document.getElementById("welcomeTitle").textContent = t.title;
   document.getElementById("ownerText").textContent = t.owner;
   document.getElementById("welcomeMessage").textContent = t.message;
+  document.getElementById("servicesText").textContent = t.services;
   document.getElementById("enterButton").textContent = t.enter;
   document.getElementById("footerText").textContent = t.footer;
   document.getElementById("callText").textContent = t.call;
